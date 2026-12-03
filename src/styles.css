@@ -1,0 +1,52 @@
+.wl-civic-map, .wl-civic-map * { box-sizing: border-box; }
+.wl-civic-map {
+  color: var(--wl-map-text, #242320);
+  background: var(--wl-map-surface, #fffdf8);
+  border: 1px solid var(--wl-map-border, #d7d0c1);
+  border-radius: 14px;
+  overflow: hidden;
+  font: 15px/1.4 system-ui, sans-serif;
+}
+.wl-civic-map__toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; padding: 14px 16px; }
+.wl-civic-map__select { display: grid; gap: 5px; min-width: 135px; }
+.wl-civic-map__select > span, .wl-civic-map__layers legend {
+  color: var(--wl-map-muted, #615d55); font-size: 13px; font-weight: 650;
+}
+.wl-civic-map button, .wl-civic-map select,
+.wl-civic-map__layers button, .wl-civic-map__select select {
+  border: 1px solid var(--wl-map-border, #d7d0c1); border-radius: 7px;
+  background: var(--wl-map-surface, #fffdf8); color: inherit; font: inherit;
+  min-height: 40px; padding: 6px 10px; cursor: pointer;
+}
+.wl-civic-map__layers { min-width: 0; border: 0; margin: 0; padding: 0; }
+.wl-civic-map__layers legend { padding: 0; margin-bottom: 5px; }
+.wl-civic-map__layers > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-civic-map__layers button { display: inline-flex; align-items: center; gap: 6px; }
+.wl-civic-map__layers button[aria-pressed="true"] {
+  background: var(--wl-map-selected, #f4c542); color: var(--wl-map-selectedText, #242320);
+  border-color: currentColor;
+}
+.wl-civic-map__canvas {
+  background-color: var(--wl-map-background);
+  background-image: radial-gradient(var(--wl-map-border) 1px, transparent 1px);
+  background-size: 13px 13px; border-block: 1px solid var(--wl-map-border);
+}
+.wl-civic-map__canvas svg { display: block; width: 100%; height: clamp(250px, 40vw, 390px); }
+.wl-civic-map__district, .wl-civic-map__point { cursor: pointer; }
+.wl-civic-map__district path {
+  fill: var(--wl-map-district); stroke: var(--wl-map-text); stroke-width: 1.1;
+  vector-effect: non-scaling-stroke; stroke-linejoin: round;
+}
+.wl-civic-map__district[aria-pressed="true"] path { fill: var(--wl-map-selected); stroke-width: 2; }
+.wl-civic-map__district text { fill: var(--wl-map-text); font-size: 16px; font-weight: 700; pointer-events: none; }
+.wl-civic-map__district[aria-pressed="true"] text { fill: var(--wl-map-selectedText); }
+.wl-civic-map__pin { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.wl-civic-map__point[aria-pressed="true"] .wl-civic-map__pin { stroke: var(--wl-map-text); stroke-width: 3; }
+.wl-civic-map__district:hover path, .wl-civic-map__district:focus-visible path,
+.wl-civic-map__point:focus-visible .wl-civic-map__pin { stroke: var(--wl-map-text); stroke-width: 3; }
+.wl-civic-map button:focus-visible, .wl-civic-map select:focus-visible {
+  outline: 2px solid var(--wl-map-text); outline-offset: 2px;
+}
+.wl-civic-map__dot { display: inline-block; flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.wl-civic-map__status { min-height: 42px; display: flex; align-items: center; gap: 8px; padding: 9px 16px; color: var(--wl-map-muted); font-size: 13px; }
+.wl-civic-map__details { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--wl-map-border); padding: 12px 16px; }
